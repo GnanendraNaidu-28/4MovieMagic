@@ -7,3 +7,34 @@ dynamodb_data/
 backend/uploads/*
 !backend/uploads/.gitkeep
 .pytest_cache/
+
+# Python
+venv/
+ENV/
+*.py[cod]
+
+# Environment secrets
+.env.*
+!.env.example
+backend/.env.*
+!backend/.env.example
+
+# Development tools
+.vscode/
+.idea/
+.pytest_cache/
+.mypy_cache/
+
+# Node dependencies
+node_modules/
+
+# Java build files
+target/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+tools/dynamodb-local/DynamoDBLocal.jar
+tools/dynamodb-local/DynamoDBLocal_lib/
+
