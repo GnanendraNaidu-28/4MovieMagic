@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" fill="none" role="img" aria-label="MOVIE MAGIC Logo">
+  <rect x="2" y="4" width="44" height="44" rx="11" fill="#080808" stroke="#FFD600" stroke-width="2.5"/>
+  <path d="M11 20H37V37C37 38.6 35.6 40 34 40H14C12.4 40 11 38.6 11 37V20Z" fill="#1C1C1C" stroke="#FFD600" stroke-width="2"/>
+  <path d="M11 20L15 13H33L37 20H11Z" fill="#FFD600"/>
+  <path d="M18 13L21 20M25 13L28 20" stroke="#080808" stroke-width="2" stroke-linecap="round"/>
+  <path d="M24 23.5L26 27.6L30.5 28.2L27.2 31.3L28 35.8L24 33.7L20 35.8L20.8 31.3L17.5 28.2L22 27.6L24 23.5Z" fill="#FFD600"/>
+  <text x="58" y="33" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="0.5">MOVIE <tspan fill="#FFD600">MAGIC</tspan></text>
+</svg>

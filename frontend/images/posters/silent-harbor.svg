@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" role="img" aria-label="SILENT HARBOR poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#134E4A"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="560" fill="url(#bg)"/>
+  
+        <circle cx="200" cy="195" r="72" fill="#FFD600" fill-opacity="0.32"/>
+        <path d="M0 265 Q100 220 200 265 T400 265 L400 400 L0 400 Z" fill="#FFFFFF" fill-opacity="0.09"/>
+        <path d="M0 300 Q100 255 200 300 T400 300 L400 400 L0 400 Z" fill="#FFD600" fill-opacity="0.28"/>
+        <path d="M0 335 Q100 295 200 335 T400 335 L400 400 L0 400 Z" fill="#000000" fill-opacity="0.35"/>
+        
+  <rect width="400" height="560" fill="url(#fade)"/>
+  <rect x="24" y="24" width="136" height="26" rx="13" fill="#FFD600"/>
+  <text x="92" y="41" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#080808">MOVIE MAGIC</text>
+  <text x="200" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#FFD600">MYSTERY • THRILLER</text>
+  <text x="200" y="458" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">SILENT HARBOR</text>
+  <line x1="120" y1="490" x2="280" y2="490" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="516" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#D4D4D8">THE TIDE KEEPS SECRETS</text>
+</svg>

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MOVIE MAGIC Admin Console — Manage movies, theatres, showtimes, seats, bookings, customers, snacks, analytics, reports, and AWS notifications."
+  />
+  <title>MOVIE MAGIC — Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="admin-layout">
+    <!-- ===================================================================
+         Sidebar Navigation (All 15 Modules)
+         =================================================================== -->
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <div>
+          <a href="index.html" class="brand" aria-label="MOVIE MAGIC Customer Site">
+            <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M12 22H52V47C52 49.2 50.2 51 48 51H16C13.8 51 12 49.2 12 47V22Z" fill="#1C1C1C" stroke="#FFD600" stroke-width="3.2"/>
+              <path d="M12 22L17 12H47L52 22H12Z" fill="#FFD600"/>
+              <path d="M22 12L26 22M33 12L37 22M43 12L46 20" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 27L34.7 33.1L41.2 34L36.5 38.6L37.6 45L32 41.9L26.4 45L27.5 38.6L22.8 34L29.3 33.1L32 27Z" fill="#FFD600"/>
+            </svg>
+          </span>
+            <span>MOVIE <span class="brand-text-accent">MAGIC</span></span>
+          </a>
+          <span class="sidebar-role-badge">Admin Console</span>
+        </div>
+        <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Operations</span>
+        <button type="button" class="sidebar-link active" data-module="overview">1. Dashboard Overview</button>
+        <button type="button" class="sidebar-link" data-module="movies">2. Movie Management</button>
+        <button type="button" class="sidebar-link" data-module="theatres">3. Theatre Management</button>
+        <button type="button" class="sidebar-link" data-module="showtimes">4. Showtime Management</button>
+        <button type="button" class="sidebar-link" data-module="bookings">5. Booking Management</button>
+        <button type="button" class="sidebar-link" data-module="customers">6. Customer Management</button>
+        <button type="button" class="sidebar-link" data-module="seats">7. Seat Management</button>
+        <button type="button" class="sidebar-link" data-module="snacks">8. Snacks Management</button>
+
+        <span class="sidebar-section-label">Insights &amp; System</span>
+        <button type="button" class="sidebar-link" data-module="analytics">9. Revenue Analytics</button>
+        <button type="button" class="sidebar-link" data-module="reports">10. Reports</button>
+        <button type="button" class="sidebar-link" data-module="notifications">11. Notifications</button>
+        <button type="button" class="sidebar-link" data-module="profile">12. Admin Profile</button>
+        <button type="button" class="sidebar-link" data-module="settings">13. Settings</button>
+
+        <span class="sidebar-section-label">Storefront</span>
+        <a href="index.html" class="sidebar-link">View Customer Site &rarr;</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="adminLogoutBtn" class="sidebar-link sidebar-link-danger">
+          14. Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         Main Admin Workspace
+         =================================================================== -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" id="adminMenuToggle" class="admin-menu-btn" aria-label="Open admin sidebar" aria-expanded="false">
+            &#9776;
+          </button>
+          <div>
+            <h1 id="topbarModuleTitle" class="topbar-title">Dashboard Overview</h1>
+            <p id="topbarModuleSubtitle" class="topbar-subtitle">Real-time MOVIE MAGIC operations, catalog sync, and AWS telemetry</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span id="adminBackendBadge" class="demo-mode-badge">
+            <span class="demo-mode-dot" aria-hidden="true"></span>
+            <span id="adminBackendBadgeText">Connecting...</span>
+          </span>
+          <span id="adminIdentityPill" class="demo-mode-badge" hidden>
+            <span id="adminIdentityText">Admin</span>
+          </span>
+          <button type="button" id="topbarRefreshBtn" class="btn btn-outline btn-sm">Refresh Data</button>
+        </div>
+      </header>
+
+      <!-- =================================================================
+           Admin Login Gate (Shown until ROLE_ADMIN JWT is active)
+           ================================================================= -->
+      <section id="adminAuthGate" class="admin-content">
+        <div class="admin-auth-gate">
+          <span class="sidebar-role-badge" style="margin-bottom:12px;">ROLE_ADMIN Protected</span>
+          <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:6px;">Sign In to Admin Console</h2>
+          <p style="font-size:0.86rem;color:var(--color-text-muted);margin-bottom:20px;">
+            Enter your administrator username or email and password. Initial setup accounts require setting a new password on first login.
+          </p>
+
+          <form id="adminLoginForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="admin-field">
+              <label for="adminLoginUsername">Username or Email</label>
+              <input type="text" id="adminLoginUsername" class="admin-input" placeholder="admin" autocomplete="username" required />
+            </div>
+            <div class="admin-field">
+              <label for="adminLoginPassword">Password</label>
+              <input type="password" id="adminLoginPassword" class="admin-input" placeholder="Enter admin password" autocomplete="current-password" required />
+            </div>
+            <p id="adminLoginError" class="field-error" hidden></p>
+            <button type="submit" id="adminLoginSubmitBtn" class="btn btn-primary" style="width:100%;">
+              Authenticate &amp; Enter Console
+            </button>
+          </form>
+
+          <p style="margin-top:16px;font-size:0.78rem;color:var(--color-text-light);">
+            Protected by Flask JWT, BCrypt hashing, DynamoDB RBAC, and login rate limiting.
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           Authenticated Admin Modules Container
+           ================================================================= -->
+      <main id="adminWorkspace" class="admin-content" hidden>
+        <!-- 1. Dashboard Overview -->
+        <section id="module-overview" class="admin-module">
+          <div class="stats-grid" id="overviewStatsGrid">
+            <div class="stat-card"><span class="stat-label">Total Movies</span><strong class="stat-value" id="kpiTotalMovies">0</strong><span class="stat-sub" id="kpiMoviesBreakdown">—</span></div>
+            <div class="stat-card"><span class="stat-label">Total Customers</span><strong class="stat-value" id="kpiTotalCustomers">0</strong><span class="stat-sub">Registered customer accounts</span></div>
+            <div class="stat-card"><span class="stat-label">Total Bookings</span><strong class="stat-value" id="kpiTotalBookings">0</strong><span class="stat-sub" id="kpiTodayBookings">Today: 0</span></div>
+            <div class="stat-card"><span class="stat-label">Total Revenue</span><strong class="stat-value" id="kpiTotalRevenue">&#8377;0</strong><span class="stat-sub" id="kpiActiveHolds">Active holds: 0</span></div>
+          </div>
+
+          <div class="analytics-grid" style="margin-top:20px;">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Bookings</h2>
+                  <p class="panel-subtitle">Latest reservations &amp; confirmations</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-jump-module="bookings">View All</button>
+              </div>
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead><tr><th>Draft ID</th><th>Movie</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead>
+                  <tbody id="overviewRecentBookingsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Admin Audit Logs</h2>
+                  <p class="panel-subtitle">Tracked administrative operations</p>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table class="admin-table">
+                  <thead><tr><th>Action</th><th>Target</th><th>Actor</th><th>Time</th></tr></thead>
+                  <tbody id="overviewAuditBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Movie Management -->
+        <section id="module-movies" class="admin-module" hidden>
+          <div id="movieFormPanel" class="admin-panel" style="margin-bottom:20px;" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 id="movieFormTitle" class="panel-title">Add New Movie</h2>
+                <p class="panel-subtitle">Changes immediately synchronize with the customer homepage</p>
+              </div>
+              <button type="button" id="closeMovieFormBtn" class="btn btn-ghost btn-sm">Close</button>
+            </div>
+
+            <form id="movieForm" class="admin-form-grid">
+              <div class="admin-field">
+                <label for="movieIdInput">Movie ID (optional)</label>
+                <input type="text" id="movieIdInput" class="admin-input" placeholder="Auto-generated e.g. mov-127" />
+              </div>
+              <div class="admin-field">
+                <label for="movieTitleInput">Movie Title *</label>
+                <input type="text" id="movieTitleInput" class="admin-input" required />
+              </div>
+              <div class="admin-field">
+                <label for="movieLanguageInput">Language *</label>
+                <input type="text" id="movieLanguageInput" class="admin-input" list="languagePresets" required />
+                <datalist id="languagePresets">
+                  <option value="Hindi"></option><option value="Telugu"></option><option value="Tamil"></option>
+                  <option value="Malayalam"></option><option value="Kannada"></option><option value="English"></option>
+                </datalist>
+              </div>
+
+              <div class="admin-field">
+                <label for="movieDurationInput">Duration *</label>
+                <input type="text" id="movieDurationInput" class="admin-input" placeholder="e.g. 2h 35m" required />
+              </div>
+              <div class="admin-field">
+                <label for="movieReleaseDateInput">Release Date *</label>
+                <input type="date" id="movieReleaseDateInput" class="admin-input" required />
+              </div>
+              <div class="admin-field">
+                <label for="movieStatusInput">Status *</label>
+                <select id="movieStatusInput" class="admin-select">
+                  <option value="now_showing">Currently Showing</option>
+                  <option value="upcoming">Upcoming</option>
+                </select>
+              </div>
+
+              <div class="admin-field">
+                <label for="movieDirectorInput">Director</label>
+                <input type="text" id="movieDirectorInput" class="admin-input" />
+              </div>
+              <div class="admin-field">
+                <label for="movieRatingInput">Rating / Certificate</label>
+                <input type="text" id="movieRatingInput" class="admin-input" placeholder="e.g. 8.9 or UA 13+" />
+              </div>
+              <div class="admin-field">
+                <label for="movieFormatInput">Format</label>
+                <input type="text" id="movieFormatInput" class="admin-input" placeholder="2D / IMAX 2D / Dolby" value="2D" />
+              </div>
+
+              <div class="admin-field full-span">
+                <label for="movieGenreInput">Genres (comma-separated) *</label>
+                <input type="text" id="movieGenreInput" class="admin-input" placeholder="Action, Sci-Fi, Drama" required />
+                <div class="genre-pick-bar">
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Action">+ Action</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Drama">+ Drama</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Thriller">+ Thriller</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Sci-Fi">+ Sci-Fi</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Comedy">+ Comedy</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Romance">+ Romance</button>
+                  <button type="button" class="genre-pick-chip" data-genre-pick="Adventure">+ Adventure</button>
+                </div>
+              </div>
+
+              <div class="admin-field full-span">
+                <label for="movieCastInput">Cast (comma-separated) *</label>
+                <input type="text" id="movieCastInput" class="admin-input" placeholder="Actor 1, Actor 2, Actor 3" required />
+              </div>
+
+              <div class="admin-field full-span">
+                <label for="movieTrailerUrlInput">Trailer URL</label>
+                <input type="url" id="movieTrailerUrlInput" class="admin-input" placeholder="https://www.youtube.com/watch?v=..." />
+              </div>
+
+              <div class="admin-field full-span">
+                <label for="moviePosterUrlInput">Poster URL or Upload to S3 / Media Store *</label>
+                <div class="poster-upload-row">
+                  <img id="posterPreviewImg" class="poster-preview-thumb" src="images/posters/crimson-horizon.svg" alt="Poster preview" />
+                  <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;">
+                    <input type="text" id="moviePosterUrlInput" class="admin-input" placeholder="images/posters/... or https://..." required />
+                    <input type="file" id="moviePosterFileInput" accept="image/*" class="admin-input" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="admin-field full-span">
+                <label for="movieDescriptionInput">Synopsis / Description *</label>
+                <textarea id="movieDescriptionInput" class="admin-textarea" rows="3" required></textarea>
+              </div>
+
+              <div class="admin-field full-span" style="flex-direction:row;gap:18px;align-items:center;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" id="movieFeaturedInput" /> Featured Spotlight</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" id="moviePopularInput" /> Popular Movies</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" id="movieRecentInput" /> Recently Released</label>
+              </div>
+
+              <div class="admin-field full-span" style="flex-direction:row;justify-content:flex-end;gap:10px;">
+                <button type="button" id="cancelMovieFormBtn" class="btn btn-outline btn-sm">Cancel</button>
+                <button type="submit" id="saveMovieBtn" class="btn btn-primary btn-sm">Save Movie</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Movie Catalog (<span id="moviesTableCount">0</span>)</h2>
+                <p class="panel-subtitle">Manage all 26+ verified movies, upload posters, filter, and import/export catalog JSON</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" id="openAddMovieBtn" class="btn btn-primary btn-sm">+ Add Movie</button>
+                <button type="button" id="exportMoviesBtn" class="btn btn-outline btn-sm">Export JSON</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  Import JSON
+                  <input type="file" id="importMoviesInput" accept=".json,application/json" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="admin-toolbar">
+              <input type="search" id="adminMovieSearch" class="admin-input" placeholder="Search title, ID, cast, director..." style="flex:1;min-width:200px;" />
+              <select id="adminMovieStatusFilter" class="admin-select">
+                <option value="all">All Statuses</option>
+                <option value="now_showing">Currently Showing</option>
+                <option value="upcoming">Upcoming</option>
+              </select>
+              <select id="adminMovieLangFilter" class="admin-select"><option value="all">All Languages</option></select>
+              <select id="adminMovieGenreFilter" class="admin-select"><option value="all">All Genres</option></select>
+            </div>
+
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Poster</th><th>Movie</th><th>Language</th><th>Genres</th><th>Release</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="moviesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Theatre Management -->
+        <section id="module-theatres" class="admin-module" hidden>
+          <div class="admin-panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <h2 class="panel-title">Add / Edit Theatre</h2>
+            </div>
+            <form id="theatreForm" class="admin-form-grid">
+              <div class="admin-field"><label for="theatreIdInput">Theatre ID (optional)</label><input id="theatreIdInput" class="admin-input" placeholder="e.g. tht-hyd-04" /></div>
+              <div class="admin-field"><label for="theatreNameInput">Theatre Name *</label><input id="theatreNameInput" class="admin-input" required /></div>
+              <div class="admin-field"><label for="theatreCityInput">City *</label>
+                <select id="theatreCityInput" class="admin-select">
+                  <option value="Hyderabad">Hyderabad</option><option value="Bengaluru">Bengaluru</option>
+                  <option value="Mumbai">Mumbai</option><option value="Delhi NCR">Delhi NCR</option><option value="Chennai">Chennai</option>
+                </select>
+              </div>
+              <div class="admin-field"><label for="theatreAreaInput">Area / Location *</label><input id="theatreAreaInput" class="admin-input" required /></div>
+              <div class="admin-field"><label for="theatreScreenInput">Screen / Format *</label><input id="theatreScreenInput" class="admin-input" placeholder="Audi 01 • Laser IMAX" required /></div>
+              <div class="admin-field"><label for="theatreShowtimesInput">Showtimes CSV *</label><input id="theatreShowtimesInput" class="admin-input" value="10:30 AM,01:45 PM,05:15 PM,08:45 PM" required /></div>
+              <div class="admin-field full-span" style="flex-direction:row;justify-content:flex-end;gap:10px;">
+                <button type="reset" id="resetTheatreFormBtn" class="btn btn-outline btn-sm">Clear</button>
+                <button type="submit" class="btn btn-primary btn-sm">Save Theatre</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-header"><h2 class="panel-title">All Theatres (<span id="theatresCount">0</span>)</h2></div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>ID</th><th>Name</th><th>City</th><th>Location</th><th>Screen</th><th>Showtimes</th><th>Actions</th></tr></thead>
+                <tbody id="theatresTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Showtime Management -->
+        <section id="module-showtimes" class="admin-module" hidden>
+          <div class="admin-panel" style="margin-bottom:20px;">
+            <div class="panel-header"><h2 class="panel-title">Schedule Showtime Slot</h2></div>
+            <form id="showtimeForm" class="admin-form-grid">
+              <div class="admin-field"><label for="stMovieSelect">Movie *</label><select id="stMovieSelect" class="admin-select" required></select></div>
+              <div class="admin-field"><label for="stTheatreSelect">Theatre *</label><select id="stTheatreSelect" class="admin-select" required></select></div>
+              <div class="admin-field"><label for="stDateInput">Show Date *</label><input type="date" id="stDateInput" class="admin-input" required /></div>
+              <div class="admin-field"><label for="stTimeInput">Show Time *</label><input type="text" id="stTimeInput" class="admin-input" placeholder="07:30 PM" required /></div>
+              <div class="admin-field"><label for="stRegPrice">Regular &#8377;</label><input type="number" id="stRegPrice" class="admin-input" value="180" min="50" required /></div>
+              <div class="admin-field"><label for="stPremPrice">Premium &#8377;</label><input type="number" id="stPremPrice" class="admin-input" value="260" min="50" required /></div>
+              <div class="admin-field"><label for="stRecPrice">Recliner &#8377;</label><input type="number" id="stRecPrice" class="admin-input" value="420" min="50" required /></div>
+              <div class="admin-field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm">Add Showtime</button></div>
+            </form>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Active Showtimes (<span id="showtimesCount">0</span>)</h2>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>Showtime Key</th><th>Movie</th><th>Theatre</th><th>Date</th><th>Time</th><th>Pricing (R / P / Rec)</th><th>Action</th></tr></thead>
+                <tbody id="showtimesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Booking Management -->
+        <section id="module-bookings" class="admin-module" hidden>
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Booking Management</h2>
+                <p class="panel-subtitle">Inspect customer bookings, seats, snacks, confirmation status, and manage booking lifecycle</p>
+              </div>
+              <select id="adminBookingStatusFilter" class="admin-select">
+                <option value="all">All Statuses</option>
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="PENDING">Pending Confirmation</option>
+                <option value="CANCELLED">Cancelled</option>
+                <option value="EXPIRED">Expired</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr><th>Booking ID</th><th>Customer</th><th>Movie &amp; Theatre</th><th>Showtime</th><th>Seats</th><th>Snacks</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="bookingsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Customer Management -->
+        <section id="module-customers" class="admin-module" hidden>
+          <div class="admin-panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Registered Customers (<span id="customersCount">0</span>)</h2>
+              <input type="search" id="adminCustomerSearch" class="admin-input" placeholder="Search customer name or email..." />
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Role</th><th>Bookings</th><th>Total Spend</th><th>Joined</th></tr></thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Seat Management -->
+        <section id="module-seats" class="admin-module" hidden>
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Live Seat Inventory &amp; Hold Release</h2>
+                <p class="panel-subtitle">Inspect booked and held seats for any showtime and release stuck holds</p>
+              </div>
+            </div>
+            <div class="admin-toolbar">
+              <select id="seatMgmtMovie" class="admin-select"></select>
+              <select id="seatMgmtTheatre" class="admin-select"></select>
+              <input type="date" id="seatMgmtDate" class="admin-input" />
+              <input type="text" id="seatMgmtTime" class="admin-input" value="10:30 AM" style="width:120px;" />
+              <button type="button" id="loadSeatMapBtn" class="btn btn-primary btn-sm">Load Seat Map</button>
+              <button type="button" id="releaseHeldSeatsBtn" class="btn btn-danger-outline btn-sm">Release Held Seats</button>
+            </div>
+            <p id="seatMgmtSummary" style="font-size:0.86rem;color:var(--color-text-muted);"></p>
+            <div id="adminSeatGrid" class="admin-seat-grid"></div>
+          </div>
+        </section>
+
+        <!-- 8. Snacks Management -->
+        <section id="module-snacks" class="admin-module" hidden>
+          <div class="admin-panel" style="margin-bottom:20px;">
+            <div class="panel-header"><h2 class="panel-title">Add / Update Snack Item</h2></div>
+            <form id="snackForm" class="admin-form-grid">
+              <div class="admin-field"><label for="snackIdInput">Snack ID (optional)</label><input id="snackIdInput" class="admin-input" placeholder="e.g. snk-pop-06" /></div>
+              <div class="admin-field"><label for="snackNameInput">Name *</label><input id="snackNameInput" class="admin-input" required /></div>
+              <div class="admin-field"><label for="snackCategoryInput">Category *</label>
+                <select id="snackCategoryInput" class="admin-select">
+                  <option value="popcorn">Popcorn</option><option value="beverages">Beverages</option>
+                  <option value="snacks">Snacks</option><option value="pizza">Pizza</option><option value="combos">Combos</option>
+                </select>
+              </div>
+              <div class="admin-field"><label for="snackPriceInput">Price (&#8377;) *</label><input type="number" id="snackPriceInput" class="admin-input" min="10" required /></div>
+              <div class="admin-field"><label for="snackServingInput">Serving Info</label><input id="snackServingInput" class="admin-input" placeholder="Regular 200g" /></div>
+              <div class="admin-field"><label for="snackImageInput">Image URL</label><input id="snackImageInput" class="admin-input" value="images/snacks/classic-popcorn.jpg" required /></div>
+              <div class="admin-field full-span"><label for="snackDescInput">Description *</label><input id="snackDescInput" class="admin-input" required /></div>
+              <div class="admin-field full-span" style="flex-direction:row;gap:16px;align-items:center;">
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" id="snackVegInput" checked /> Vegetarian</label>
+                <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;"><input type="checkbox" id="snackAvailInput" checked /> Available</label>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-left:auto;">Save Snack</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-header"><h2 class="panel-title">Snacks &amp; Beverages (<span id="snacksAdminCount">0</span>)</h2></div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Diet</th><th>Available</th><th>Actions</th></tr></thead>
+                <tbody id="snacksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Revenue Analytics -->
+        <section id="module-analytics" class="admin-module" hidden>
+          <div class="analytics-grid">
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Popular Movies Performance</h2></div>
+              <div id="analyticsMoviesChart" class="chart-bars"></div>
+            </div>
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Theatre Revenue Performance</h2></div>
+              <div id="analyticsTheatresChart" class="chart-bars"></div>
+            </div>
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Monthly Revenue Breakdown</h2></div>
+              <div id="analyticsMonthlyChart" class="chart-bars"></div>
+            </div>
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Booking Status Trends</h2></div>
+              <div id="analyticsTrendsChart" class="chart-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Reports -->
+        <section id="module-reports" class="admin-module" hidden>
+          <div class="admin-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Downloadable Operational Reports</h2>
+                <p class="panel-subtitle">Export live backend-derived datasets as CSV or JSON</p>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
+              <div class="stat-card"><span class="stat-label">Bookings &amp; Revenue</span><p class="stat-sub">All bookings, seats, snacks, totals</p><button type="button" class="btn btn-primary btn-sm" id="exportBookingsCsvBtn">Download Bookings CSV</button></div>
+              <div class="stat-card"><span class="stat-label">Movie Catalog</span><p class="stat-sub">Complete 26+ verified movie records</p><button type="button" class="btn btn-outline btn-sm" id="exportCatalogReportBtn">Download Movies JSON</button></div>
+              <div class="stat-card"><span class="stat-label">Customer Directory</span><p class="stat-sub">Registered users, bookings &amp; spend</p><button type="button" class="btn btn-outline btn-sm" id="exportCustomersCsvBtn">Download Customers CSV</button></div>
+              <div class="stat-card"><span class="stat-label">Revenue Analytics</span><p class="stat-sub">Movie, theatre, monthly summary</p><button type="button" class="btn btn-outline btn-sm" id="exportAnalyticsJsonBtn">Download Analytics JSON</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. Notifications -->
+        <section id="module-notifications" class="admin-module" hidden>
+          <div class="admin-panel" style="margin-bottom:20px;">
+            <div class="panel-header"><h2 class="panel-title">Send SNS / Admin Event Notification</h2></div>
+            <form id="testNotificationForm" class="admin-form-grid">
+              <div class="admin-field"><label for="notifTopicSelect">Topic</label>
+                <select id="notifTopicSelect" class="admin-select">
+                  <option value="admin-alerts">admin-alerts</option>
+                  <option value="system-events">system-events</option>
+                  <option value="booking-confirmations">booking-confirmations</option>
+                </select>
+              </div>
+              <div class="admin-field"><label for="notifSubjectInput">Subject *</label><input id="notifSubjectInput" class="admin-input" placeholder="System Maintenance Notice" required /></div>
+              <div class="admin-field"><label for="notifMessageInput">Message *</label><input id="notifMessageInput" class="admin-input" placeholder="Describe alert payload..." required /></div>
+              <div class="admin-field full-span" style="flex-direction:row;justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary btn-sm">Publish Notification</button>
+              </div>
+            </form>
+          </div>
+          <div class="admin-panel">
+            <div class="panel-header"><h2 class="panel-title">Notification Delivery Log</h2></div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>ID</th><th>Topic</th><th>Event</th><th>Subject</th><th>Delivery Mode</th><th>Time</th></tr></thead>
+                <tbody id="notificationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13. Admin Profile -->
+        <section id="module-profile" class="admin-module" hidden>
+          <div class="analytics-grid">
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Administrator Profile</h2></div>
+              <div id="adminProfileDetails" style="display:flex;flex-direction:column;gap:10px;font-size:0.9rem;"></div>
+            </div>
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Change Admin Password</h2></div>
+              <form id="adminProfilePwdForm" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="admin-field"><label for="adminCurPwd">Current Password</label><input type="password" id="adminCurPwd" class="admin-input" required /></div>
+                <div class="admin-field"><label for="adminNewPwd">New Password (min 8 chars)</label><input type="password" id="adminNewPwd" class="admin-input" minlength="8" required /></div>
+                <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">Update Admin Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. Settings -->
+        <section id="module-settings" class="admin-module" hidden>
+          <div class="analytics-grid">
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">Platform Booking &amp; Policy Settings</h2></div>
+              <form id="adminSettingsForm" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="admin-field"><label for="setConvFee">Convenience Fee Per Ticket (&#8377;)</label><input type="number" id="setConvFee" class="admin-input" min="0" /></div>
+                <div class="admin-field"><label for="setTaxPct">Tax Percentage (%)</label><input type="number" id="setTaxPct" class="admin-input" min="0" max="30" /></div>
+                <div class="admin-field"><label for="setHoldTtl">Seat Hold TTL (Seconds)</label><input type="number" id="setHoldTtl" class="admin-input" min="60" max="1800" /></div>
+                <div class="admin-field"><label for="setCancelHours">Cancellation Cutoff (Hours Before Show)</label><input type="number" id="setCancelHours" class="admin-input" min="0" max="48" /></div>
+                <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">Save Settings</button>
+              </form>
+            </div>
+            <div class="admin-panel">
+              <div class="panel-header"><h2 class="panel-title">AWS Cloud Integration Status</h2></div>
+              <div id="awsStatusSummary" style="display:flex;flex-direction:column;gap:10px;font-size:0.88rem;color:var(--color-text-muted);"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mandatory First-Login Password Change Modal -->
+  <div id="forcePasswordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="forcePwdTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="forcePwdTitle" class="modal-title">Security Required: Change Initial Admin Password</h2>
+      </div>
+      <form id="forcePasswordForm" class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <p style="font-size:0.86rem;color:var(--color-text-muted);">
+          You signed in with an initial setup password. Please set a strong new administrator password before accessing the dashboard.
+        </p>
+        <div class="admin-field"><label for="forceCurrentPwd">Current Password</label><input type="password" id="forceCurrentPwd" class="admin-input" required /></div>
+        <div class="admin-field"><label for="forceNewPwd">New Password (min 8 characters)</label><input type="password" id="forceNewPwd" class="admin-input" minlength="8" required /></div>
+        <div class="admin-field"><label for="forceConfirmPwd">Confirm New Password</label><input type="password" id="forceConfirmPwd" class="admin-input" minlength="8" required /></div>
+        <p id="forcePwdError" class="field-error" hidden></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="submit" id="forcePwdSubmitBtn" class="btn btn-primary btn-sm">Update Password &amp; Continue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Movie Confirmation Modal -->
+  <div id="deleteModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Confirm Deletion</h2>
+        <button type="button" id="deleteModalCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteModalMessage" style="color:var(--color-text-muted);font-size:0.92rem;">Are you sure?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="deleteCancelBtn" class="btn btn-outline btn-sm">Cancel</button>
+        <button type="button" id="deleteConfirmBtn" class="btn btn-danger-outline btn-sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="logoutModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Logout of Admin Console</h2>
+        <button type="button" id="logoutModalCloseBtn" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--color-text-muted);font-size:0.92rem;">End your administrator JWT session?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="logoutStayBtn" class="btn btn-outline btn-sm">Stay</button>
+        <button type="button" id="logoutConfirmBtn" class="btn btn-primary btn-sm">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

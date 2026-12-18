@@ -1,0 +1,11 @@
+{
+  "name": "movie-magic-flask",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MOVIE MAGIC - AWS-Powered Cinema Ticket Booking Platform (Bootstrap 5 + Python Flask + Boto3 + DynamoDB + SNS + CloudWatch + EC2)",
+  "scripts": {
+    "dev:frontend": "python -m http.server 5500 --directory frontend",
+    "dev:backend": ".\\backend\\.venv\\Scripts\\python.exe backend\\run.py",
+    "test:backend": ".\\backend\\.venv\\Scripts\\python.exe -m pytest backend\\tests -v"
+  }
+}

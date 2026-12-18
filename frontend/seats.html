@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MOVIE MAGIC — Interactive Cinema Seat Selection. Choose Regular, Premium, or Recliner seats with live pricing and booking summary."
+  />
+  <title>Select Seats — MOVIE MAGIC</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/seats.css" />
+</head>
+<body class="seats-body">
+  <!-- =====================================================================
+       Header & Navigation
+       ===================================================================== -->
+  <header class="navbar seats-navbar">
+    <div class="container navbar-inner">
+      <div class="seats-nav-left">
+        <a href="index.html" class="brand" aria-label="MOVIE MAGIC Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M12 22H52V47C52 49.2 50.2 51 48 51H16C13.8 51 12 49.2 12 47V22Z" fill="#1C1C1C" stroke="#FFD600" stroke-width="3.2"/>
+              <path d="M12 22L17 12H47L52 22H12Z" fill="#FFD600"/>
+              <path d="M22 12L26 22M33 12L37 22M43 12L46 20" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 27L34.7 33.1L41.2 34L36.5 38.6L37.6 45L32 41.9L26.4 45L27.5 38.6L22.8 34L29.3 33.1L32 27Z" fill="#FFD600"/>
+            </svg>
+          </span>
+          <span>MOVIE <span class="brand-text-accent">MAGIC</span></span>
+        </a>
+
+        <div class="seats-breadcrumb-divider" aria-hidden="true"></div>
+        <span class="seats-step-pill">Step 2 of 4 &bull; Seat Selection</span>
+      </div>
+
+      <div class="seats-nav-right">
+        <a href="index.html" id="backToMoviesBtn" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Back to Movies
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="seats-main">
+    <!-- ===================================================================
+         Movie, Theatre & Showtime Context Banner
+         =================================================================== -->
+    <section class="show-context-section" aria-label="Selected Movie and Showtime Details">
+      <div class="container">
+        <div class="show-context-card">
+          <div class="show-movie-info">
+            <div class="show-poster-thumb">
+              <img
+                id="seatMoviePoster"
+                src="images/posters/crimson-horizon.svg"
+                alt="Selected movie poster"
+              />
+            </div>
+
+            <div class="show-movie-text">
+              <div class="show-badges-row">
+                <span id="seatMovieFormat" class="show-format-badge">IMAX 2D</span>
+                <span id="seatMovieRating" class="show-rating-badge">&#9733; 9.2</span>
+                <span id="seatDataModeBadge" class="show-mode-badge">Demo Preview</span>
+              </div>
+              <h1 id="seatMovieTitle" class="show-movie-title">Loading Movie...</h1>
+              <p id="seatMovieMeta" class="show-movie-meta">Language &bull; Duration</p>
+            </div>
+          </div>
+
+          <div class="show-venue-controls">
+            <div class="show-venue-row">
+              <div class="venue-detail">
+                <span class="venue-label">Theatre</span>
+                <div class="venue-select-wrap">
+                  <label for="theatreSelect" class="sr-only">Select Theatre</label>
+                  <select id="theatreSelect" class="venue-select"></select>
+                </div>
+                <span id="seatScreenLabel" class="venue-subtext">Audi 01</span>
+              </div>
+
+              <div class="venue-detail">
+                <span class="venue-label">Show Date</span>
+                <span id="seatDateDisplay" class="venue-value">Today</span>
+                <span id="seatCityDisplay" class="venue-subtext">Hyderabad</span>
+              </div>
+            </div>
+
+            <div class="showtime-strip-wrap">
+              <span class="venue-label">Selected Showtime</span>
+              <div id="showtimePills" class="showtime-pills" role="group" aria-label="Available showtimes"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Demo vs Backend Integration Notice -->
+        <div id="dataModeNotice" class="data-mode-notice" role="note">
+          <span class="notice-dot" aria-hidden="true"></span>
+          <p id="dataModeNoticeText">
+            <strong>Temporary Demo Preview:</strong> Sample unavailable seats are placeholders for UI demonstration only. Real-time seat locks and availability will connect to the Java + Flask + DynamoDB backend API.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Seating Workspace (Left: Cinema Hall, Right: Sticky Booking Summary)
+         =================================================================== -->
+    <section class="seats-workspace-section" aria-label="Cinema Seating Map and Booking Summary">
+      <div class="container">
+        <div class="seats-workspace-grid">
+          <!-- Left Column: Legend, Screen & Interactive Seat Map -->
+          <div class="seat-hall-card">
+            <div class="seat-hall-toolbar">
+              <div class="seat-legend" aria-label="Seat status and category legend">
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-available" aria-hidden="true"></span>
+                  <span>Available</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-selected" aria-hidden="true"></span>
+                  <span>Selected</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-booked" aria-hidden="true"></span>
+                  <span>Booked</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-premium" aria-hidden="true"></span>
+                  <span>Premium</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-swatch swatch-recliner" aria-hidden="true"></span>
+                  <span>Recliner</span>
+                </div>
+              </div>
+
+              <div class="seat-toolbar-actions">
+                <span id="seatLimitBadge" class="seat-limit-badge">0 / 8 Selected</span>
+                <button
+                  type="button"
+                  id="refreshSeatsBtn"
+                  class="btn btn-outline btn-sm"
+                  title="Refresh seat availability"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                    <path d="M21 3v5h-5" />
+                  </svg>
+                  Refresh
+                </button>
+                <button
+                  type="button"
+                  id="toolbarClearBtn"
+                  class="btn btn-ghost btn-sm"
+                  disabled
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Feedback Alert (Max limit, duplicate check, etc.) -->
+            <div id="seatAlertBanner" class="seat-alert-banner" role="alert" hidden></div>
+
+            <!-- Cinema Screen Indicator -->
+            <div class="cinema-screen-stage" aria-hidden="true">
+              <div class="cinema-screen-glow"></div>
+              <div class="cinema-screen-arc"></div>
+              <span class="cinema-screen-label">All Eyes This Way &bull; Cinema Screen</span>
+            </div>
+
+            <!-- Interactive Seat Rows (Mobile-scrollable viewport) -->
+            <div class="seat-map-scroll" tabindex="0" aria-label="Interactive cinema seating chart">
+              <div id="seatMapContainer" class="seat-map-container"></div>
+            </div>
+
+            <p class="mobile-scroll-hint">
+              Swipe horizontally if needed to view all seats across the row.
+            </p>
+          </div>
+
+          <!-- Right Column: Sticky Booking Summary -->
+          <aside class="booking-summary-card" aria-label="Booking Summary">
+            <div class="summary-header">
+              <div>
+                <span class="summary-eyebrow">Booking Summary</span>
+                <h2 class="summary-title">Your Tickets</h2>
+              </div>
+              <span id="summaryTicketBadge" class="summary-count-pill">0 Tickets</span>
+            </div>
+
+            <div class="summary-show-meta">
+              <div class="summary-meta-item">
+                <span class="meta-label">Movie</span>
+                <span id="summaryMovieName" class="meta-value">—</span>
+              </div>
+              <div class="summary-meta-item">
+                <span class="meta-label">Theatre</span>
+                <span id="summaryTheatreName" class="meta-value">—</span>
+              </div>
+              <div class="summary-meta-item">
+                <span class="meta-label">Showtime</span>
+                <span id="summaryShowtime" class="meta-value">—</span>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Selected Seats Section -->
+            <div class="summary-seats-block">
+              <div class="summary-block-head">
+                <span class="meta-label">Selected Seats</span>
+                <button
+                  type="button"
+                  id="summaryClearBtn"
+                  class="summary-clear-link"
+                  disabled
+                >
+                  Clear selection
+                </button>
+              </div>
+
+              <div id="noSeatsMessage" class="empty-seats-box">
+                <div class="empty-seats-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5" />
+                    <path d="M3 13a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4Z" />
+                    <path d="M6 19v2" />
+                    <path d="M18 19v2" />
+                  </svg>
+                </div>
+                <p class="empty-seats-title">No seats selected yet</p>
+                <p class="empty-seats-sub">
+                  Select up to 8 available seats from Regular, Premium, or Recliner sections.
+                </p>
+              </div>
+
+              <div id="selectedSeatsList" class="selected-seats-chips" hidden></div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Price Breakdown -->
+            <div class="summary-pricing">
+              <div class="pricing-row">
+                <span>Ticket Quantity</span>
+                <strong id="summaryQuantity">0</strong>
+              </div>
+
+              <div id="categoryPriceBreakdown" class="category-breakdown-list">
+                <div class="pricing-row pricing-muted">
+                  <span>Ticket Price</span>
+                  <span>&#8377;0</span>
+                </div>
+              </div>
+
+              <div class="pricing-total-row">
+                <span>Total Amount</span>
+                <strong id="summaryTotalAmount">&#8377;0</strong>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button
+                type="button"
+                id="continuePaymentBtn"
+                class="btn btn-primary btn-continue-payment"
+                disabled
+              >
+                Continue to Snacks
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="summary-backend-note">
+              Seats are temporarily held and marked permanently booked once you confirm your booking summary.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 MOVIE MAGIC. Smart Movie Ticket Booking System.</span>
+        <span>Phase 6 &amp; 7: Interactive Seat Selection &bull; Snacks &amp; Beverages Integration</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Phase 7 Payment Handoff Modal (Pending Integration — No Fake Success)
+       ===================================================================== -->
+  <div id="paymentHandoffModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="handoffModalTitle">
+    <div class="modal-dialog handoff-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="handoff-status-tag">Pending Checkout Handoff</span>
+          <h2 id="handoffModalTitle" class="modal-title">Booking Draft Ready for Summary</h2>
+        </div>
+        <button type="button" id="handoffCloseBtn" class="modal-close" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="handoff-intro">
+          Your seat selection has been validated and held in Amazon DynamoDB. Confirm your booking summary on the final step to mark seats BOOKED.
+        </p>
+
+        <div id="handoffSummaryBox" class="handoff-summary-box"></div>
+
+        <div class="handoff-api-box">
+          <span class="handoff-api-label">Backend Integration Payload (sessionStorage: <code>movieMagic_pendingBooking</code>)</span>
+          <pre id="handoffPayloadPreview" class="handoff-payload-pre"></pre>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="handoffReleaseBtn" class="btn btn-outline btn-sm" hidden>
+          Release Hold
+        </button>
+        <button type="button" id="handoffModifyBtn" class="btn btn-outline btn-sm">
+          Modify Seats
+        </button>
+        <a href="index.html" class="btn btn-primary btn-sm">
+          Back to Movies
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/seats.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MOVIE MAGIC — Add popcorn, beverages, snacks, pizza, and cinema combos to your movie booking before confirming your booking."
+  />
+  <title>Snacks &amp; Beverages — MOVIE MAGIC</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/snacks.css" />
+</head>
+<body class="snacks-body">
+  <!-- =====================================================================
+       Header & Journey Stepper
+       ===================================================================== -->
+  <header class="navbar snacks-navbar">
+    <div class="container navbar-inner">
+      <div class="snacks-nav-left">
+        <a href="index.html" class="brand" aria-label="MOVIE MAGIC Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M12 22H52V47C52 49.2 50.2 51 48 51H16C13.8 51 12 49.2 12 47V22Z" fill="#1C1C1C" stroke="#FFD600" stroke-width="3.2"/>
+              <path d="M12 22L17 12H47L52 22H12Z" fill="#FFD600"/>
+              <path d="M22 12L26 22M33 12L37 22M43 12L46 20" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 27L34.7 33.1L41.2 34L36.5 38.6L37.6 45L32 41.9L26.4 45L27.5 38.6L22.8 34L29.3 33.1L32 27Z" fill="#FFD600"/>
+            </svg>
+          </span>
+          <span>MOVIE <span class="brand-text-accent">MAGIC</span></span>
+        </a>
+
+        <div class="snacks-breadcrumb-divider" aria-hidden="true"></div>
+        <span class="snacks-step-pill">Step 3 of 4 &bull; Snacks &amp; Beverages</span>
+      </div>
+
+      <div class="snacks-nav-actions">
+        <a href="seats.html" id="backToSeatsBtn" class="btn btn-outline btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          Back to Seats
+        </a>
+        <a href="index.html" class="btn btn-ghost btn-sm">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="snacks-main">
+    <!-- ===================================================================
+         Hero & Booking Context Banner
+         =================================================================== -->
+    <section class="snacks-context-section" aria-label="Movie Booking Details and Snacks Hero">
+      <div class="container">
+        <div class="snacks-hero-strip">
+          <div class="snacks-hero-text">
+            <span class="snacks-eyebrow">In-Cinema Dining &amp; Grab-a-Bite</span>
+            <h1 class="snacks-title">Make Your Movie Experience Better!</h1>
+            <p class="snacks-subtitle">Add your favourite snacks and beverages before you continue.</p>
+          </div>
+
+          <div class="snacks-hero-meta">
+            <span id="snacksModeBadge" class="snacks-mode-badge">Checking Backend...</span>
+            <div class="snacks-timer-pill" aria-live="polite">
+              <span>Seat Hold</span>
+              <strong id="snacksHoldTimer">05:00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Missing / Expired Draft Banner -->
+        <div id="snacksDraftAlert" class="snacks-draft-alert" role="alert" hidden>
+          <div>
+            <strong id="snacksDraftAlertTitle">Booking Draft Notice</strong>
+            <p id="snacksDraftAlertMsg"></p>
+          </div>
+          <a href="index.html" class="btn btn-primary btn-sm">Select Movie &amp; Seats</a>
+        </div>
+
+        <!-- Actual Selected Booking Context Card -->
+        <div id="bookingContextCard" class="booking-context-card">
+          <div class="ctx-movie-block">
+            <div class="ctx-poster-wrap">
+              <img
+                id="ctxMoviePoster"
+                src="images/posters/crimson-horizon.svg"
+                alt="Selected movie poster"
+              />
+            </div>
+            <div class="ctx-movie-details">
+              <div class="ctx-badges-row">
+                <span id="ctxDraftPill" class="ctx-draft-pill">DRAFT</span>
+                <span id="ctxMovieFormat" class="ctx-format-badge">2D</span>
+              </div>
+              <h2 id="ctxMovieTitle" class="ctx-movie-title">Loading Booking...</h2>
+              <p id="ctxMovieMeta" class="ctx-movie-meta">Language &bull; Duration</p>
+            </div>
+          </div>
+
+          <div class="ctx-booking-facts">
+            <div class="ctx-fact-item">
+              <span class="ctx-fact-label">Cinema / Theatre</span>
+              <strong id="ctxTheatreName" class="ctx-fact-value">—</strong>
+              <span id="ctxScreenCity" class="ctx-fact-sub">—</span>
+            </div>
+            <div class="ctx-fact-item">
+              <span class="ctx-fact-label">Date &amp; Showtime</span>
+              <strong id="ctxShowtime" class="ctx-fact-value">—</strong>
+              <span id="ctxDate" class="ctx-fact-sub">—</span>
+            </div>
+            <div class="ctx-fact-item">
+              <span class="ctx-fact-label">Selected Seats (<span id="ctxTicketCount">0</span>)</span>
+              <strong id="ctxSelectedSeats" class="ctx-fact-value ctx-seats-text">—</strong>
+              <span class="ctx-fact-sub">Ticket Total: <strong id="ctxTicketAmount">&#8377;0</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Category Navigation + Search + Filter Bar
+         =================================================================== -->
+    <section class="snacks-controls-section" aria-label="Snacks Category Navigation and Filters">
+      <div class="container">
+        <div class="snacks-toolbar">
+          <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Food Categories"></div>
+
+          <div class="toolbar-right">
+            <div class="snack-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <label for="snackSearchInput" class="sr-only">Search snacks</label>
+              <input
+                type="search"
+                id="snackSearchInput"
+                class="snack-search-input"
+                placeholder="Search popcorn, coke, nachos, pizza..."
+              />
+            </div>
+
+            <button
+              type="button"
+              id="vegOnlyBtn"
+              class="filter-pill-btn"
+              aria-pressed="false"
+            >
+              <span class="diet-dot diet-veg" aria-hidden="true"></span>
+              Veg Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Main Workspace (Left: Food Menu Grid, Right: Snacks Cart Panel)
+         =================================================================== -->
+    <section class="snacks-workspace-section" aria-label="Snacks Menu and Shopping Cart">
+      <div class="container">
+        <div class="snacks-workspace-grid">
+          <!-- Menu Column -->
+          <div class="menu-column">
+            <div class="menu-section-header">
+              <div>
+                <h2 id="activeCategoryHeading" class="menu-heading">All Snacks &amp; Combos</h2>
+                <p id="activeCategoryTagline" class="menu-tagline">Fresh cinema food delivered straight to your seat or ready for express pickup.</p>
+              </div>
+              <span id="visibleItemsCount" class="menu-count-pill">0 Items</span>
+            </div>
+
+            <div id="snacksGrid" class="snacks-grid"></div>
+
+            <div id="emptyMenuState" class="empty-menu-state" hidden>
+              <h3>No matching snacks found</h3>
+              <p>Try clearing your search or selecting another food category.</p>
+              <button type="button" id="resetMenuFiltersBtn" class="btn btn-outline btn-sm">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Shopping Cart Panel -->
+          <aside class="cart-column" aria-label="Snacks Cart Summary">
+            <div class="cart-card">
+              <div class="cart-header">
+                <div>
+                  <span class="cart-eyebrow">Your Food Order</span>
+                  <h2 class="cart-title">Snacks Cart</h2>
+                </div>
+                <div class="cart-header-actions">
+                  <span id="cartItemCountBadge" class="cart-count-pill">0 Items</span>
+                  <button type="button" id="clearCartBtn" class="clear-cart-btn" disabled>
+                    Clear Cart
+                  </button>
+                </div>
+              </div>
+
+              <div id="emptyCartBox" class="empty-cart-box">
+                <div class="empty-cart-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                    <path d="M3 6h18" />
+                    <path d="M16 10a4 4 0 0 1-8 0" />
+                  </svg>
+                </div>
+                <p class="empty-cart-title">No snacks added yet</p>
+                <p class="empty-cart-sub">
+                  Add popcorn, drinks, nachos, or a value combo—or skip straight to booking confirmation anytime.
+                </p>
+              </div>
+
+              <div id="cartItemsList" class="cart-items-list" hidden></div>
+
+              <div class="cart-divider"></div>
+
+              <div class="cart-totals">
+                <div class="cart-total-row">
+                  <span>Tickets (<span id="panelTicketQty">0</span>)</span>
+                  <strong id="panelTicketAmount">&#8377;0</strong>
+                </div>
+                <div class="cart-total-row">
+                  <span>Snacks &amp; Beverages</span>
+                  <strong id="panelSnacksAmount">&#8377;0</strong>
+                </div>
+                <div class="cart-total-row cart-row-muted">
+                  <span>Fees &amp; Taxes</span>
+                  <strong id="panelFeesAmount">&#8377;0</strong>
+                </div>
+                <div class="cart-final-row">
+                  <span>Booking Total</span>
+                  <strong id="panelFinalTotal">&#8377;0</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Sticky Bottom Booking Summary Bar
+       ===================================================================== -->
+  <div class="sticky-bottom-summary" role="region" aria-label="Sticky Booking Total and Actions">
+    <div class="container sticky-bottom-inner">
+      <div class="sticky-breakdown">
+        <div class="sticky-pill-summary">
+          <span class="sticky-label">Snacks</span>
+          <strong id="stickySnacksCount">0 Items &bull; &#8377;0</strong>
+        </div>
+
+        <div class="sticky-math-row">
+          <span>Tickets <strong id="stickyTicketAmount">&#8377;0</strong></span>
+          <span class="math-op">+</span>
+          <span>Snacks <strong id="stickySnacksAmount">&#8377;0</strong></span>
+          <span class="math-op">+</span>
+          <span>Fees &amp; Taxes <strong id="stickyFeesAmount">&#8377;0</strong></span>
+        </div>
+      </div>
+
+      <div class="sticky-cta-cluster">
+        <div class="sticky-final-block">
+          <span class="sticky-final-label">Final Total</span>
+          <strong id="stickyFinalTotal" class="sticky-final-value">&#8377;0</strong>
+        </div>
+
+        <div class="sticky-buttons">
+          <button type="button" id="skipSnacksBtn" class="btn btn-outline sticky-skip-btn">
+            Skip Snacks
+          </button>
+          <button type="button" id="continueToPaymentBtn" class="btn btn-primary sticky-continue-btn">
+            Review &amp; Confirm Booking
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="footer snacks-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 MOVIE MAGIC. Smart Movie Ticket Booking System.</span>
+        <span>Phase 7: Snacks &amp; Beverages &bull; Live Total Sync</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/snacks.js"></script>
+</body>
+</html>

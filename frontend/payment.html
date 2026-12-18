@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="MOVIE MAGIC — Review your selected movie, theatre, showtime, seats, snacks, and confirm your booking."
+  />
+  <title>Booking Summary &amp; Confirmation — MOVIE MAGIC</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/payment.css" />
+</head>
+<body class="payment-body">
+  <!-- =====================================================================
+       Header
+       ===================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="payment-nav-left">
+        <a href="index.html" class="brand" aria-label="MOVIE MAGIC Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+              <path d="M12 22H52V47C52 49.2 50.2 51 48 51H16C13.8 51 12 49.2 12 47V22Z" fill="#1C1C1C" stroke="#FFD600" stroke-width="3.2"/>
+              <path d="M12 22L17 12H47L52 22H12Z" fill="#FFD600"/>
+              <path d="M22 12L26 22M33 12L37 22M43 12L46 20" stroke="#080808" stroke-width="3" stroke-linecap="round"/>
+              <path d="M32 27L34.7 33.1L41.2 34L36.5 38.6L37.6 45L32 41.9L26.4 45L27.5 38.6L22.8 34L29.3 33.1L32 27Z" fill="#FFD600"/>
+            </svg>
+          </span>
+          <span>MOVIE <span class="brand-text-accent">MAGIC</span></span>
+        </a>
+        <div class="payment-breadcrumb-divider" aria-hidden="true"></div>
+        <span class="payment-step-pill">Step 4 of 4 &bull; Booking Summary &amp; Confirmation</span>
+      </div>
+
+      <div class="payment-nav-actions">
+        <a href="snacks.html" id="backToSnacksLink" class="btn btn-outline btn-sm">
+          &larr; Back to Snacks
+        </a>
+        <a href="seats.html" id="backToSeatsLink" class="btn btn-ghost btn-sm">
+          Seats
+        </a>
+        <a href="index.html" class="btn btn-ghost btn-sm">
+          Home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="payment-main">
+    <div class="container">
+      <!-- Status Banner -->
+      <div id="bookingInfoBanner" class="gateway-banner is-configured" role="note">
+        <span class="gateway-dot" aria-hidden="true"></span>
+        <p id="bookingInfoBannerText">
+          Review your movie, theatre, showtime, selected seats, snacks, and final booking amount before confirming.
+        </p>
+      </div>
+
+      <!-- Loading State -->
+      <section id="stateLoading" class="payment-status-card">
+        <h1 class="status-title">Loading Booking Summary...</h1>
+        <p class="status-subtitle">Fetching your held seats and snack items from the MOVIE MAGIC backend.</p>
+      </section>
+
+      <!-- Booking Summary & Confirmation Workspace -->
+      <section id="statePending" class="payment-grid" hidden aria-label="Booking Summary and Confirmation">
+        <!-- Left: Detailed Summary & Confirmation Action -->
+        <div class="payment-panel">
+          <div class="panel-top-row">
+            <div>
+              <span class="panel-eyebrow">Booking Summary</span>
+              <h1 class="panel-heading">Review &amp; Confirm Booking</h1>
+            </div>
+            <div class="hold-timer-pill" id="holdTimerPill" aria-live="polite">
+              <span>Hold expires in</span>
+              <strong id="holdCountdownText">05:00</strong>
+            </div>
+          </div>
+
+          <div id="bookingInlineAlert" class="payment-alert" role="alert" hidden></div>
+
+          <div class="booking-summary-box" style="margin-bottom: 18px;">
+            <div class="booking-summary-head">
+              <span class="summary-pill-badge">DYNAMODB LOCKED</span>
+              <span class="summary-meta-label">Seats held atomically for your session</span>
+            </div>
+            <div class="summary-rows" style="margin-top: 12px; margin-bottom: 0;">
+              <div class="summary-row"><span>Movie Name</span><strong id="detailMovieTitle">—</strong></div>
+              <div class="summary-row"><span>Theatre Name</span><strong id="detailTheatreName">—</strong></div>
+              <div class="summary-row"><span>Show Date &amp; Time</span><strong id="detailDateShowtime">—</strong></div>
+              <div class="summary-row"><span>Selected Seat Numbers</span><strong id="detailSeatNumbers">—</strong></div>
+              <div class="summary-row"><span>Number of Seats</span><strong id="detailSeatCount">0 Seats</strong></div>
+              <div class="summary-row"><span>Ticket Price Per Seat</span><strong id="detailPricePerSeat">—</strong></div>
+              <div class="summary-row"><span>Total Ticket Price</span><strong id="detailTicketTotal">&#8377;0</strong></div>
+              <div class="summary-row">
+                <span>Selected Snacks &amp; Prices</span>
+                <div id="detailSnacksList" class="summary-snacks-list"><span class="summary-snacks-empty">None</span></div>
+              </div>
+              <div class="summary-row"><span>Final Booking Amount</span><strong id="detailFinalTotal" style="color: var(--color-primary); font-size: 1.05rem;">&#8377;0</strong></div>
+            </div>
+          </div>
+
+          <div class="payment-actions-stack">
+            <button type="button" id="confirmBookingBtn" class="btn btn-primary btn-pay-now">
+              Confirm Booking
+            </button>
+
+            <div class="payment-secondary-actions">
+              <button type="button" id="refreshBookingStatusBtn" class="btn btn-outline btn-sm">
+                Refresh Summary
+              </button>
+              <button type="button" id="cancelAndReleaseBtn" class="btn btn-danger-outline btn-sm">
+                Cancel &amp; Release Seats
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Cost Breakdown Card -->
+        <aside class="checkout-summary-card" aria-label="Fare Summary">
+          <div class="summary-head">
+            <div>
+              <span class="panel-eyebrow">Fare Breakdown</span>
+              <h2 class="summary-heading">Booking Draft</h2>
+            </div>
+            <span id="summaryStatusPill" class="status-pill status-pending">PENDING</span>
+          </div>
+
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Booking Reference</span>
+              <strong id="summaryDraftId">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Movie</span>
+              <strong id="summaryMovieTitle">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Theatre</span>
+              <strong id="summaryTheatreName">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Date &amp; Showtime</span>
+              <strong id="summaryDateShowtime">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Selected Seats</span>
+              <strong id="summarySeats">—</strong>
+            </div>
+            <div class="summary-row">
+              <span>Snacks &amp; Beverages</span>
+              <div id="summarySnacksList" class="summary-snacks-list">
+                <span class="summary-snacks-empty">No snacks added</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-cost-breakdown">
+            <div class="summary-cost-line">
+              <span>Total Ticket Price (<span id="summarySeatCountBadge">0</span>)</span>
+              <strong id="summaryTicketAmount">&#8377;0</strong>
+            </div>
+            <div class="summary-cost-line">
+              <span>Snacks &amp; Beverages</span>
+              <strong id="summarySnacksAmount">&#8377;0</strong>
+            </div>
+            <div class="summary-cost-line">
+              <span>Fees &amp; Taxes</span>
+              <strong id="summaryFeesAmount">&#8377;0</strong>
+            </div>
+          </div>
+
+          <div class="summary-total-bar">
+            <span>Final Booking Amount</span>
+            <strong id="summaryTotalAmount">&#8377;0</strong>
+          </div>
+
+          <p class="summary-note">
+            Click <strong>Confirm Booking</strong> to lock your seats as <strong>BOOKED</strong> in DynamoDB and receive your confirmation ticket.
+          </p>
+        </aside>
+      </section>
+
+      <!-- Confirmed / Success Screen -->
+      <section id="stateSuccess" class="payment-status-card status-card-success" hidden>
+        <div class="status-icon-circle icon-success" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <span class="status-pill status-confirmed">CONFIRMED</span>
+        <h1 class="status-title">Booking Confirmed!</h1>
+        <p class="status-subtitle">
+          Your seats are confirmed and marked <strong>BOOKED</strong> in Amazon DynamoDB. Enjoy the show!
+        </p>
+
+        <div id="successDetailsGrid" class="status-details-grid"></div>
+
+        <div class="status-actions-row">
+          <button type="button" id="downloadTicketBtn" class="btn btn-primary">Download Ticket</button>
+          <a href="index.html" class="btn btn-outline">Browse More Movies</a>
+          <a href="seats.html" class="btn btn-outline">Book Another Show</a>
+        </div>
+      </section>
+
+      <!-- Expired / Cancelled / Not Found Screen -->
+      <section id="stateExpired" class="payment-status-card" hidden>
+        <div class="status-icon-circle icon-warn" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+        </div>
+        <span id="expiredStatusPill" class="status-pill status-expired">EXPIRED</span>
+        <h1 id="expiredTitle" class="status-title">Seat Hold Expired or Released</h1>
+        <p id="expiredSubtitle" class="status-subtitle">
+          No booking draft is active for this session. Please select your seats again to start a fresh 5-minute hold.
+        </p>
+        <div class="status-actions-row">
+          <a href="seats.html" class="btn btn-primary">Choose Seats Again</a>
+          <a href="index.html" class="btn btn-outline">Back to Movies</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <span>&copy; 2026 MOVIE MAGIC. Smart Movie Ticket Booking System.</span>
+        <span>Booking Summary &amp; Instant Confirmation &bull; Python Flask + Boto3 + DynamoDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+</body>
+</html>

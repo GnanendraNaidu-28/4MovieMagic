@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560" role="img" aria-label="NEON PIXEL QUEST poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="560" fill="url(#bg)"/>
+  
+        <rect x="85" y="125" width="230" height="210" rx="22" fill="#FFFFFF" fill-opacity="0.08" stroke="#FBBF24" stroke-width="2.5"/>
+        <rect x="120" y="160" width="65" height="65" rx="12" fill="#FBBF24" fill-opacity="0.85"/>
+        <rect x="215" y="160" width="65" height="65" rx="12" fill="#FFFFFF" fill-opacity="0.22"/>
+        <rect x="120" y="242" width="160" height="54" rx="12" fill="#FFFFFF" fill-opacity="0.16"/>
+        <circle cx="200" cy="269" r="14" fill="#FBBF24"/>
+        
+  <rect width="400" height="560" fill="url(#fade)"/>
+  <rect x="24" y="24" width="136" height="26" rx="13" fill="#FFD600"/>
+  <text x="92" y="41" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#080808">MOVIE MAGIC</text>
+  <text x="200" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="2.2" fill="#FBBF24">ANIMATION • COMEDY</text>
+  
+        <text x="200" y="438" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">NEON PIXEL</text>
+        <text x="200" y="470" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="800" letter-spacing="1.5" fill="#FFFFFF">QUEST</text>
+        
+  <line x1="120" y1="490" x2="280" y2="490" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="200" y="516" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#D4D4D8">PRESS START TO ESCAPE</text>
+</svg>
