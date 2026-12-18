@@ -43,7 +43,7 @@ def load_config(overrides: dict | None = None) -> dict:
         "ADMIN_REQUIRE_PASSWORD_CHANGE": _as_bool(
             os.getenv("ADMIN_REQUIRE_PASSWORD_CHANGE"), True
         ),
-        "AWS_REGION": os.getenv("AWS_REGION", "ap-south-1"),
+        "AWS_REGION": os.getenv("AWS_REGION", "ap-southeast-2"),
         "DYNAMODB_ENDPOINT": (
             ""
             if is_aws and not os.getenv("DYNAMODB_ENDPOINT")
