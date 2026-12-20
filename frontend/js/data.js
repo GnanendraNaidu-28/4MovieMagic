@@ -987,9 +987,8 @@ window.MovieMagicMovieStore = (function () {
  */
 window.MOVIE_MAGIC_API_CONFIG = {
   mode: 'AUTO', // 'AUTO' | 'DEMO_PREVIEW' | 'FLASK_API'
-  apiBaseUrl: 'http://localhost:8080/api/v1',
+  apiBaseUrl: '',
   snacksPageUrl: 'snacks.html',
-  paymentPageUrl: 'payment.html',
   maxSeatsPerBooking: 8,
   currencySymbol: '₹',
   holdDurationSeconds: 300,

@@ -7,7 +7,7 @@
  * - Live category filtering, veg toggle, and search
  * - Add / Increase (+) / Decrease (-) / Remove / Clear Cart without negative qtys
  * - Persisting snacks cart to sessionStorage and Flask + DynamoDB POST/DELETE APIs
- * - Sticky bottom booking summary with Skip Snacks and Continue to Payment
+ * - Sticky bottom booking summary with Skip Snacks and Continue to Booking Confirmation
  */
 (function () {
   const PENDING_BOOKING_KEY = 'movieMagic_pendingBooking';
@@ -20,7 +20,6 @@
   const ui = window.MovieMagicUI;
   const apiConfig = window.MOVIE_MAGIC_API_CONFIG || {
     mode: 'AUTO',
-    paymentPageUrl: 'payment.html',
     currencySymbol: '₹',
     convenienceFeePerTicket: 0,
     taxPercent: 0
@@ -713,9 +712,9 @@
         saveSessionDraft(activeDraft);
       }
 
-      const paymentUrl = new URL(apiConfig.paymentPageUrl || 'payment.html', window.location.href);
-      paymentUrl.searchParams.set('bookingDraftId', activeDraft.bookingDraftId);
-      window.location.href = paymentUrl.toString();
+      const confirmationUrl = new URL('payment.html', window.location.href);
+      confirmationUrl.searchParams.set('bookingDraftId', activeDraft.bookingDraftId);
+      window.location.href = confirmationUrl.toString();
     } catch (err) {
       notify(err.message || 'Could not save snack selection.');
       showDraftAlert('Unable to Save Snacks', err.message || 'Please check your seat hold status.', false);

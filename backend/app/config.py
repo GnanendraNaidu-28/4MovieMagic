@@ -15,6 +15,14 @@ def load_config(overrides: dict | None = None) -> dict:
     load_dotenv(BASE_DIR / ".env", override=False)
     app_mode = (os.getenv("APP_MODE") or "local").strip().lower()
     is_aws = app_mode == "aws"
+    jwt_secret = os.getenv(
+        "JWT_SECRET",
+        "" if is_aws else "MovieMagicLocalDevJwtSecretKeyMustBeAtLeast32BytesLong2026!",
+    )
+    admin_bootstrap_password = os.getenv(
+        "ADMIN_BOOTSTRAP_PASSWORD",
+        "" if is_aws else "25AFAIM000",
+    )
 
     cors_raw = os.getenv(
         "CORS_ALLOWED_ORIGINS",
@@ -30,16 +38,13 @@ def load_config(overrides: dict | None = None) -> dict:
         "SERVER_PORT": int(os.getenv("SERVER_PORT", "8080")),
         "MAX_CONTENT_LENGTH": 6 * 1024 * 1024,
         "CORS_ALLOWED_ORIGINS": cors_origins,
-        "JWT_SECRET": os.getenv(
-            "JWT_SECRET",
-            "MovieMagicLocalDevJwtSecretKeyMustBeAtLeast32BytesLong2026!",
-        ),
+        "JWT_SECRET": jwt_secret,
         "JWT_EXPIRATION_SECONDS": int(os.getenv("JWT_EXPIRATION_SECONDS", "86400")),
         "ADMIN_BOOTSTRAP_USERNAME": os.getenv("ADMIN_BOOTSTRAP_USERNAME", "admin"),
         "ADMIN_BOOTSTRAP_EMAIL": os.getenv(
             "ADMIN_BOOTSTRAP_EMAIL", "admin@moviemagic.local"
         ),
-        "ADMIN_BOOTSTRAP_PASSWORD": os.getenv("ADMIN_BOOTSTRAP_PASSWORD", "25AFAIM000"),
+        "ADMIN_BOOTSTRAP_PASSWORD": admin_bootstrap_password,
         "ADMIN_REQUIRE_PASSWORD_CHANGE": _as_bool(
             os.getenv("ADMIN_REQUIRE_PASSWORD_CHANGE"), True
         ),
@@ -89,7 +94,7 @@ def load_config(overrides: dict | None = None) -> dict:
         "BOOKING_CANCELLATION_CUTOFF_HOURS": int(
             os.getenv("BOOKING_CANCELLATION_CUTOFF_HOURS", "2")
         ),
-        "SKIP_SEED": False,
+        "SKIP_SEED": _as_bool(os.getenv("SKIP_SEED"), False),
     }
     if overrides:
         cfg.update(overrides)

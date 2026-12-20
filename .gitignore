@@ -38,3 +38,14 @@ Thumbs.db
 tools/dynamodb-local/DynamoDBLocal.jar
 tools/dynamodb-local/DynamoDBLocal_lib/
 
+
+# DynamoDB Local runtime data
+dynamodb-local-metadata.json
+tools/dynamodb-local/data/
+# Temporary DynamoDB index operation files
+users-email-index.json
+users-index-update.json
+users-username-index.json
+
+# Local deployment audit backups
+deployment-audit-backup/

@@ -211,7 +211,7 @@ Resources:
         - AttributeName: categoryId
           AttributeType: S
         - AttributeName: displayOrder
-          AttributeType: N
+          AttributeType: S
       KeySchema:
         - AttributeName: snackId
           KeyType: HASH

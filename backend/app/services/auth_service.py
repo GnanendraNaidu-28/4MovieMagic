@@ -125,7 +125,9 @@ class AuthService:
                 "MOVIE MAGIC Password Reset Request",
                 f"A password reset code was generated for user {user['userId']}",
             )
-            if not self.config.get("AWS_SNS_ENABLED", False):
+            if self.config.get("TESTING", False) or not self.config.get(
+                "AWS_SNS_ENABLED", False
+            ):
                 out["resetTokenPreview"] = code
         return out
 

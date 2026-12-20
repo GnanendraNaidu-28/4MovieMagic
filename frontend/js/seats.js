@@ -22,7 +22,6 @@
     mode: 'AUTO',
     apiBaseUrl: 'http://localhost:8080/api/v1',
     snacksPageUrl: 'snacks.html',
-    paymentPageUrl: 'payment.html',
     maxSeatsPerBooking: 8,
     currencySymbol: '₹',
     holdDurationSeconds: 300
@@ -879,7 +878,7 @@
       const draftPayload = await BookingAPI.createPendingHold(currentContext, sortedSeats, pricing);
 
       // Navigate to Phase 7 Snacks & Beverages step first (retaining bookingDraftId), else payment
-      const nextTargetUrl = apiConfig.snacksPageUrl || apiConfig.paymentPageUrl;
+      const nextTargetUrl = apiConfig.snacksPageUrl || 'payment.html';
       if (nextTargetUrl) {
         const targetUrl = new URL(nextTargetUrl, window.location.href);
         targetUrl.searchParams.set('bookingDraftId', draftPayload.bookingDraftId);
@@ -893,8 +892,8 @@
       if (err.code === 'SEAT_CONFLICT') {
         await loadAndRenderSeats(false);
       }
-      showInlineAlert(err.message || 'Unable to proceed to payment.');
-      notify(err.message || 'Checkout validation failed.');
+      showInlineAlert(err.message || 'Unable to continue with booking.');
+      notify(err.message || 'Booking validation failed.');
     } finally {
       continuePaymentBtn.disabled = selectedSeats.size === 0;
     }

@@ -1,57 +1,71 @@
 {
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "DynamoDbMovieMagicTables",
-      "Effect": "Allow",
-      "Action": [
-        "dynamodb:GetItem",
-        "dynamodb:PutItem",
-        "dynamodb:UpdateItem",
-        "dynamodb:DeleteItem",
-        "dynamodb:Query",
-        "dynamodb:BatchWriteItem",
-        "dynamodb:CreateTable",
-        "dynamodb:DescribeTable",
-        "dynamodb:UpdateTimeToLive"
-      ],
-      "Resource": [
-        "arn:aws:dynamodb:ap-south-1:*:table/MovieMagic_*",
-        "arn:aws:dynamodb:ap-south-1:*:table/MovieMagic_*/index/*"
-      ]
-    },
-    {
-      "Sid": "SnsMovieMagicTopics",
-      "Effect": "Allow",
-      "Action": ["sns:Publish"],
-      "Resource": "arn:aws:sns:ap-south-1:*:moviemagic-*"
-    },
-    {
-      "Sid": "S3MediaUploadsOnly",
-      "Effect": "Allow",
-      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
-      "Resource": [
-        "arn:aws:s3:::moviemagic-*-media-*/posters/*",
-        "arn:aws:s3:::moviemagic-*-media-*/snacks/*",
-        "arn:aws:s3:::moviemagic-*-media-*/theatres/*"
-      ]
-    },
-    {
-      "Sid": "CloudWatchMetricsAndLogs",
-      "Effect": "Allow",
-      "Action": [
-        "cloudwatch:PutMetricData",
-        "logs:CreateLogGroup",
-        "logs:CreateLogStream",
-        "logs:PutLogEvents"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "SecretsManagerMovieMagicOnly",
-      "Effect": "Allow",
-      "Action": ["secretsmanager:GetSecretValue"],
-      "Resource": "arn:aws:secretsmanager:ap-south-1:*:secret:moviemagic/*"
-    }
-  ]
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Sid":  "MovieMagicDynamoDBAccess",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "dynamodb:GetItem",
+                                         "dynamodb:PutItem",
+                                         "dynamodb:UpdateItem",
+                                         "dynamodb:DeleteItem",
+                                         "dynamodb:Query",
+                                         "dynamodb:Scan",
+                                         "dynamodb:ConditionCheckItem"
+                                     ],
+                          "Resource":  [
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_AdminSettings",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_AuditLogs",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Bookings",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Movies",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Notifications",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Screens",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Seats",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Showtimes",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_SnackOrders",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Snacks",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Theatres",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Users",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_Watchlists",
+                                           "arn:aws:dynamodb:ap-southeast-2:485100454399:table/MovieMagic_*/index/*"
+                                       ]
+                      },
+                      {
+                          "Sid":  "PublishBookingNotifications",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "sns:Publish"
+                                     ],
+                          "Resource":  "arn:aws:sns:ap-southeast-2:485100454399:MovieMagic-BookingNotifications"
+                      },
+                      {
+                          "Sid":  "MovieMagicCloudWatchMetrics",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "cloudwatch:PutMetricData"
+                                     ],
+                          "Resource":  "*",
+                          "Condition":  {
+                                            "StringEquals":  {
+                                                                 "cloudwatch:namespace":  "MovieMagic/Backend"
+                                                             }
+                                        }
+                      },
+                      {
+                          "Sid":  "MovieMagicCloudWatchLogs",
+                          "Effect":  "Allow",
+                          "Action":  [
+                                         "logs:PutLogEvents"
+                                     ],
+                          "Resource":  "arn:aws:logs:ap-southeast-2:485100454399:log-group:/moviemagic/backend:log-stream:flask-api"
+                      },
+                      {
+                          "Effect":  "Allow",
+                          "Sid":  "MovieMagicDynamoDBHealthCheck",
+                          "Resource":  "*",
+                          "Action":  [
+                                         "dynamodb:ListTables"
+                                     ]
+                      }
+                  ]
 }

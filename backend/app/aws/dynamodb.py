@@ -174,7 +174,7 @@ class DynamoDbManager:
             self._build_table(
                 "Snacks",
                 ("snackId", "S"),
-                gsis=[("CategoryOrderIndex", ("categoryId", "S"), ("displayOrder", "N"))],
+                gsis=[("CategoryOrderIndex", ("categoryId", "S"), ("displayOrder", "S"))],
             ),
             self._build_table("SnackOrders", ("bookingDraftId", "S")),
             self._build_table("Watchlists", ("userId", "S"), ("movieId", "S")),
