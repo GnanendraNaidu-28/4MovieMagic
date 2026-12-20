@@ -153,11 +153,8 @@ def create_app(test_config: dict | None = None) -> Flask:
         seed_all_data(repos, cfg)
 
     # Blueprint Registration
-
-    # Health and upload routes retain their existing paths.
     app.register_blueprint(health_bp)
 
-    # All application API routes use /api/v1.
     app.register_blueprint(
         auth_bp,
         url_prefix="/api/v1",
@@ -205,7 +202,7 @@ def create_app(test_config: dict | None = None) -> Flask:
 
         elapsed_ms = (
             int((time.perf_counter() - started) * 1000)
-            if started
+            if started is not None
             else 0
         )
 

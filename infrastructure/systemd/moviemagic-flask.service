@@ -3,8 +3,9 @@ Description=MOVIE MAGIC Python Flask + Boto3 Gunicorn API
 After=network.target
 
 [Service]
-User=ec2-user
-Group=ec2-user
+Type=simple
+User=ubuntu
+Group=ubuntu
 WorkingDirectory=/opt/moviemagic/backend
 EnvironmentFile=/opt/moviemagic/backend/.env
 ExecStart=/opt/moviemagic/backend/.venv/bin/gunicorn -c /opt/moviemagic/backend/gunicorn.conf.py wsgi:application
