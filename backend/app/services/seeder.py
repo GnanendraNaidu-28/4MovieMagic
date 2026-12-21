@@ -176,7 +176,7 @@ def seed_all_data(repos: dict, config: dict) -> None:
                     "available": True,
                     "tag": tag,
                     "servingInfo": serving,
-                    "displayOrder": order_idx,
+                    "displayOrder": str(order_idx),
                 }
             )
 
